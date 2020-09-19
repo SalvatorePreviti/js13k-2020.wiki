@@ -41,7 +41,7 @@ Salvatore was working on using FBM noise to generate an island height map proced
 
 _An early render based on Salvatore's heightmap code_
 
-### Geometry
+## Geometry
 
 Ben's primary role was creating geometry for the game. Armed with the simple primitives of Sphere, Cuboids and Cylinders, the first thing he built was a bridge that could be rendered with a customisable number of "segments". The bridge is made our of just cylinders and cuboids. We use a technique possible in raymarching to divide the world up and repeat geometry efficiently, essentially performing a "modulus" on the world position so that it repeats.
 
@@ -58,30 +58,34 @@ We had an idea to make things quite "brutalist" - concrete and simple structures
 _The first version of the antenna, set in the first version of the island heightmap_
 
 
-### The Sea
+## The Sun and Sea
 
 (write about how the sea works)
 
 
-### Colours & Textures
+## Colours & Textures
 
 (write about how we did the colours of the island first, how we added colours and textures to everything)
 
 
-### More geometry
+## More geometry
 
 (write about the prison, oil rig, the monument, the guard tower, the antenna console, the submarine)
 
 
-### Collision Detection
+## Collision Detection
 
 (cool section)
 
-### Gameplay
+## Gameplay
 
 (how the gameplay works, animations & game objects)
 
 
-### the mini-game
+## the mini-game
 
 (how we did the mini-game)
+
+## The music
+
+(write about soundbox)
