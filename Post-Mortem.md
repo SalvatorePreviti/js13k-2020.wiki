@@ -156,6 +156,6 @@ Salvatore used [https://github.com/vitejs/vite](vitejs) for hot reload and devel
 
 For zipping, instead of using the classic zlib Salvatore monkey patched [https://www.npmjs.com/package/adm-zip](adm-zip) package to use [https://www.npmjs.com/package/zopfli](zopfli) instead. This to obtain the smallest possible zip file.
 
-Terser was also configured to mangle every object property starting with underscors, so we did not have to sacrifice code readability for code size too much.
+Terser was also configured to mangle every object property starting with underscore, so we did not have to sacrifice code readability for code size too much.
 
 Salvatore did several rounds of refactoring to minify the code every few changes, together with the performance optimizations.
