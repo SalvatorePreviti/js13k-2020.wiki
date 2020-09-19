@@ -63,9 +63,9 @@ _The first version of the antenna, set in the first version of the island height
 (write about how the sea works)
 
 
-### Colours
+### Colours & Textures
 
-(write about how we did the colours of the island first)
+(write about how we did the colours of the island first, how we added colours and textures to everything)
 
 
 ### More geometry
@@ -75,6 +75,7 @@ _The first version of the antenna, set in the first version of the island height
 
 ### Collision Detection
 
+(cool section)
 
 ### Gameplay
 
