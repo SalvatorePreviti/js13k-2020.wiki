@@ -140,7 +140,7 @@ This allowed to begin the raymarching iteration for a group of pixels from a kno
 
 Salvatore refactored the code multiple times also to maintain the speed of the GLSL code, to maintain the framerate between 40 to 60 FPS.
 
-The hardest part to optimize was the real time soft shadows. In the end we could not make any particular useful optimization on that also if Salvatore invested two days in research and experiments. Salvatore is still not sleeping at night thinking at ways how to optimize this :)
+The hardest part to optimize was the real time soft shadows. In the end we could not make any particular useful optimization on that also if Salvatore invested two days in research and experiments. Salvatore is still not sleeping at night thinking at ways how to optimize this :) Help him if you can!
 
 All those optimizations have of course a cost in terms of size, but by continuosly iterating between optimizing for code and speed the result was a good compromise between both.
 
