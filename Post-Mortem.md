@@ -152,10 +152,10 @@ While for our previous game [https://js13kgames.com/entries/xx142-b2exe](xx142-b
 
 The biggest portion of code is occupied by the GLSL code, for this reason without [spglsl](https://github.com/SalvatorePreviti/spglsl), an experimental GLSL minifier written in C++ and based on Google ANGLE, we could not have make everything fit. There are not many working and usable webgl2 minifiers around, unfortunately.
 
-Salvatore used [https://github.com/vitejs/vite](vitejs) for hot reload and development server, with some custom code to hot reload shaders without invalidating the whole game state. The good thing about ViteJS is that with the same configuration it bundles with rollup when compiling in release mode, with the addition of terser, babel and eslint (yes, even some eslint autofix rules to make the code smaller) and a lot of custom glue code.
+Salvatore used [https://github.com/vitejs/vite](vitejs) for hot reload and development server, with some custom code to hot reload shaders without invalidating the whole game state. The good thing about ViteJS is that with the same configuration it bundles with rollup when compiling in release mode. With the addition of terser, babel and eslint (yes, even some eslint autofix rules to make the code smaller) and a lot of custom glue code we had a strong builder and minifier in our hands that even suprassed closure compiler for this specific codebase.
+Terser was also configured to mangle every object property starting with underscore, so we did not have to sacrifice code readability for code size too much.
 
 For zipping, instead of using the classic zlib Salvatore monkey patched [https://www.npmjs.com/package/adm-zip](adm-zip) package to use [https://www.npmjs.com/package/zopfli](zopfli) instead. This to obtain the smallest possible zip file.
 
-Terser was also configured to mangle every object property starting with underscore, so we did not have to sacrifice code readability for code size too much.
 
 Salvatore did several rounds of refactoring to minify the code every few changes, together with the performance optimizations.
