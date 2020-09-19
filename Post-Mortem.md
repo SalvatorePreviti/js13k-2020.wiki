@@ -58,3 +58,29 @@ We had an idea to make things quite "brutalist" - concrete and simple structures
 _The first version of the antenna, set in the first version of the island heightmap_
 
 
+### The Sea
+
+(write about how the sea works)
+
+
+### Colours
+
+(write about how we did the colours of the island first)
+
+
+### More geometry
+
+(write about the prison, oil rig, the monument, the guard tower, the antenna console, the submarine)
+
+
+### Collision Detection
+
+
+### Gameplay
+
+(how the gameplay works, animations & game objects)
+
+
+### the mini-game
+
+(how we did the mini-game)
