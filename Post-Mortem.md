@@ -62,6 +62,8 @@ _The first version of the antenna, set in the first version of the island height
 
 ## The Sea
 
+Salvatore did all the work on the sea.
+
 The sea is a flat axis-aligned plane. We lift the sea up and down entirely in order to simulate waves.
 
 Because it is a flat plane, it is easier and cheaper to ray-trace rather than ray-march. So we in fact calculate the sea separately from the rest of the geometry.
@@ -88,17 +90,27 @@ Other colours/materials are defined by a global variable that is updated based o
 
 ## More geometry
 
+Ben did most of the work on the geometry
 (write about the prison, oil rig, the monument, the guard tower, the antenna console, the submarine)
 
 
 ## Collision Detection
 
-(cool section)
+Collision detection was mostly achieved by both Salvatore and Ben during live pairing sessions, and then iterated upon separately.
+
+Salvatore initially set up the code infrastructure so that we could separately render a smaller texture based on the distance function in the shader. After a lot of trial and error, we decided to render a 128x128 image which is a Cylinder of points around the player, representing the distance from nearest object.
+
+Based on the center 64 rows of this texture we analyse it and push the camera away from anywhere that is intersecting with geometry.  
+Based on the bottom 32 (actually the top 32 because the texture appears inverted) rows of this texture, we calculate how close we are to the ground and push the player either downwards or upwards.
+
+[Collision Shader code](https://github.com/SalvatorePreviti/js13k-2020/blob/release-v1.0.1/src/shaders/fragment.frag#L965-L972)  
+[Collision Resolution code](https://github.com/SalvatorePreviti/js13k-2020/blob/release-v1.0.1/src/collider.ts#L56-L94)
+
+**(TODO: Describe the float packing/unpacking?)**
 
 ## Gameplay
 
 (how the gameplay works, animations & game objects)
-
 
 ## the mini-game
 
@@ -107,3 +119,11 @@ Other colours/materials are defined by a global variable that is updated based o
 ## The music
 
 (write about soundbox)
+
+## Render Optimisations
+
+(iteration counts etc)
+
+## Code size optimisations
+
+(minifications, spglsl, prefixing object properties with underscore)
