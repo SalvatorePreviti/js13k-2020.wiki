@@ -48,7 +48,8 @@ Ben's primary role was creating geometry for the game. Armed with the simple pri
 <img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-17-bridge-1.jpeg" alt="Bridge geometry" width="400px" />
 <img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-17-bridge-2.jpeg" alt="Bridge geometry" width="400px" />
 
-_The first version of the bridge_
+_The first version of the bridge_ 
+[Bridge code](https://github.com/SalvatorePreviti/js13k-2020/blob/release-v1.0.1/src/shaders/fragment.frag#L309-L325)
 
 We had an idea to make things quite "brutalist" - concrete and simple structures. This fits well with ray marching and our aesthetic preferences. The next thing Ben designed was an early version of the radio antenna/satellite dish structure. The antenna is build with a sphere that has been cut part-way up to produce the dish, along with some additional cylinders, sphere and a cuboid for the main structure.
 
@@ -56,16 +57,33 @@ We had an idea to make things quite "brutalist" - concrete and simple structures
 <img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-18-antenna-2.jpeg" alt="Antenna 2" width="400px" />
 
 _The first version of the antenna, set in the first version of the island heightmap_
+[Antenna code](https://github.com/SalvatorePreviti/js13k-2020/blob/release-v1.0.1/src/shaders/fragment.frag#L380-L421)
 
 
-## The Sun and Sea
+## The Sea
 
-(write about how the sea works)
+The sea is a flat axis-aligned plane. We lift the sea up and down entirely in order to simulate waves.
+
+Because it is a flat plane, it is easier and cheaper to ray-trace rather than ray-march. So we in fact calculate the sea separately from the rest of the geometry.
+
+We then take the closer of (geometry, sea) and render that. Where they are very close together we render the sea with some transparency.
+
+**(Salvo: describe the sea algorithm here!)**
 
 
 ## Colours & Textures
 
-(write about how we did the colours of the island first, how we added colours and textures to everything)
+The colours of the island are simply based on the normal and altitude of the render point. we mix between green and brown based on the dot-product of the normal to the vertical (essentially: more flat = more green, the more vertical = more brown) We then mix this with a sand colour based on the altitude (y-axis) of the point.
+
+We also add some noise (we have a texture passed into the shader for generic noise) in order to make it a bit more interesting
+
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-26-island.jpeg" width="500px" alt="Island heightmap with texture">
+
+[Code for the terrain texturing](https://github.com/SalvatorePreviti/js13k-2020/blob/release-v1.0.1/src/shaders/fragment.frag#L900-L904)
+
+Other colours/materials are defined by a global variable that is updated based on the object that is nearest as the ray is marched. The noise texture is also used to provide a concrete-style effect on the structures. 
+
+[Code for the various geometry colours](https://github.com/SalvatorePreviti/js13k-2020/blob/release-v1.0.1/src/shaders/fragment.frag#L911-L921)
 
 
 ## More geometry
