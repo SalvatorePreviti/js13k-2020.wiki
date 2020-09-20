@@ -62,6 +62,10 @@ _An early render based on Salvatore's heightmap code_
 
 The final version of the terrain heightmap took 3 intense days, trying different algorithms and types of noise. In the end, a simplex noise paired with some manual adjustments and math tricks provided the best results. One key point is that once the terrain was marked as complete there was no way back, the famous [Butterfly Effect](https://en.wikipedia.org/wiki/Butterfly_effect) would have forced us to change again the positions of all the buildings over it on even a small change in the heightmap generation.
 
+- The final heightmap. In game is a 4096x4096 pixels texture with a float from 0 to 1 encoded in the RGBA channels.
+
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/final-heightmap.png"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/final-heightmap.png" alt="Final heightmap" width="500" /></a>
+
 ## Chaos and noise [Salvatore]
 
 To feed the island with a bit of entropy a pseudorandom generator was used to fill a texture with noise. We used that texture for several things, including the heightmap generation. An optimization trick used is to store in green, blue and alpha channels the neighbour values of the red channel so with a single texel fetch is possible to know what are the values of the neighbour cells. Xoshiro pseudorandom generator was adopted because is very small in code size and provided a good random distribution compared to other tested algorithms.
