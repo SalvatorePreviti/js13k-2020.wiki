@@ -165,7 +165,7 @@ All those optimizations have of course a cost in terms of size, but by continuos
 
 ## Code golfing [Salvatore]
 
-<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-19-build-output.png" alt="The build output" width="500px" />
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-09-19-build-output.png"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-19-build-output.png" alt="The build output" /></a>
 
 While for our previous game [xx142-b2.exe](https://js13kgames.com/entries/xx142-b2exe) we didn't have to put much energy in [code golfing](https://en.wikipedia.org/wiki/Code_golf), this time much more effort was required.
 
@@ -256,7 +256,7 @@ It was needed to do several rounds of refactoring every few changes to reduce th
 
 Yes, this png files is 1.2 megabytes, a jpeg screenshot of the game is around 200k. The whole game is 12.8k (zipped), 29.3k (unzipped). 
 
-<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/all-source-code.png" alt="The source code" />
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/all-source-code.png"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/all-source-code.png" alt="The source code" /></a>
 
 # Some random screenshots taken during the development
 
