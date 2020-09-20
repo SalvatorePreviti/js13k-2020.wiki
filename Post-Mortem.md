@@ -22,6 +22,9 @@ Earlier in the year we were working on a demo using these techniques and had lea
 
 However, with what we had learned, Salvatore suggested we should use the techniques for our next js13k entry and try to blow everyone's mind with what's possible within the size limit.
 
+There are not many games around based on raymarching around, so we were not sure we could make this work especially in only one month.
+But as always, Ben and Salvatore enjoyed working together and also if this was an hard project with a very tight timeline it was 100% fun during the whole development time.
+
 ## Ideas [Ben and Salvatore]
 
 We met up on day 1 after work and after the theme (404) was announced and began deciding what we should build.
@@ -131,15 +134,24 @@ Based on the bottom 32 (actually the top 32 because the texture appears inverted
 
 ## Gameplay [Ben]
 
-(how the gameplay works, animations & game objects)
+All the game logic and animations logic fits in a simple and straightforward state machine implemented as an object in JavaScript.
+Rendering is decoupled from the game logic and we pass the state of the various levers, doors, bridges through uniforms values to the shader at every frame.
+This implementation makes extremely easy also to save and load the current game state by serializing and deserializing the state machines.
 
-## the mini-game [Ben and Salvatore]
+(how the gameplay works, animations & game objects state machine details)
 
-(how we did the mini-game and the screen textures)
+## the screens in the antenna room and the mini-game [Ben and Salvatore]
+
+The screens in the antenna room are simply made by rendering an invisible Canvas2D to a texture. With WebGL is quite a straightforward operation, and indeed this gives quite well the illusion of a working computer in the game.
+
+For the minigame we update the texture only when the user press a key so it has really a minimal overhead on the rendering performance.
+We decided to lock the player position in front of the computer during the minigame but we left the ability to look around with the mouse, to not break the illusion of being in a 3D world.
+
+(Ben to write more about the minigame)
 
 ## The music [Ben]
 
-(write about soundbox)
+(write about soundbox and composing it)
 
 ## Render Optimisations [Salvatore]
 
@@ -251,7 +263,7 @@ It was needed to do several rounds of refactoring every few changes to reduce th
 - esbuild - https://github.com/evanw/esbuild an extremely fast JS bundler (and TypeScript transpiler)
 - TypeScript - https://www.typescriptlang.org/
 - node-zopfli - https://github.com/pierreinglebert/node-zopfli ZOPFLI compressor for NodeJS
-- adm-zip - https://github.com/cthackers/adm-zip pure JavaScript implementation for zip data compression. We monkey patched it to use node-zopfli instead of zlib.
+- adm-zip - https://github.com/cthackers/adm-zip pure JavaScript implementation for zip data compression. Monkey patched to use node-zopfli instead of zlib.
 - csso - https://github.com/css/csso css optimizer and minifier
 - clean-css - https://github.com/jakubpawlowicz/clean-css css optimizer and minifier
 - html-minifier - https://github.com/kangax/html-minifier HTML minifier
