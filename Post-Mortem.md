@@ -67,8 +67,8 @@ The final version of the terrain heightmap took 3 intense days, trying different
 To feed the island with a bit of entropy a pseudorandom generator was used to fill a texture with noise. We used that texture for several things, including the heightmap generation. An optimization trick used is to store in green, blue and alpha channels the neighbour values of the red channel so with a single texel fetch is possible to know what are the values of the neighbour cells. Xoshiro pseudorandom generator was adopted because is very small in code size and provided a good random distribution compared to other tested algorithms.
 Since the shape of the island depends precisely on all the pixels in this texture, we were very careful also during refactoring to not change it.
 
-- A detail of the noise texture with its channels. R, G, B and A in yellow.
-<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/videos/noise.gif" width="500" height="500" alt="Noise channels">
+- A detail of the noise texture with its channels. R, G, B and A in white.
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/videos/noise.gif" width="310" height="264" alt="Noise channels">
 
 ## Geometry [Ben]
 
