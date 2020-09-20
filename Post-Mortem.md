@@ -49,14 +49,14 @@ Since we had to make an island, we decided to work on that first. Salvatore was 
 
 Ben initially used a downloaded island heightmap image and got that rendering
 
-<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-16-island-first-render.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-16-island-first-render.jpeg" alt="First render of an Island" width="500px" /></a>
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-16-island-first-render.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-16-island-first-render.jpeg" alt="First render of an Island" width="500" /></a>
 
 _First rendering based on a heightmap image_
 
 
 Salvatore was working on using FBm fractal noise to generate an island height map procedurally. We flip-flopped between generating it within the main shader and generating it in javascript. Generating it within the shader seemed to be too slow as you need to recalculate all the noise every iterations of the ray-march loop, of which there can be hundreds per pixel. Generating it in javascript seemed to require too much code and too much loading time. In the end Salvatore settled on generating a heightmap texture with a shader and passing that to the main render shader, so we only needed to generate the texture once.
 
-<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-18-island-generated-heightmap.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-18-island-generated-heightmap.jpeg" alt="Early heightmap generation" width="500px" /></a>
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-18-island-generated-heightmap.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-18-island-generated-heightmap.jpeg" alt="Early heightmap generation" width="500" /></a>
 
 _An early render based on Salvatore's heightmap code_
 
@@ -71,16 +71,16 @@ Since the shape of the island depends precisely on all the pixels in this textur
 
 Ben's primary role was creating geometry for the game. Armed with the simple primitives of Sphere, Cuboids and Cylinders, the first thing he built was a bridge that could be rendered with a customisable number of "segments". The bridge is made our of just cylinders and cuboids. We use a technique possible in raymarching to divide the world up and repeat geometry efficiently, essentially performing a "modulus" on the world position so that it repeats.
 
-<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-17-bridge-1.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-17-bridge-1.jpeg" alt="Bridge geometry" width="400px" /></a>
-<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-17-bridge-2.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-17-bridge-2.jpeg" alt="Bridge geometry" width="400px" /></a>
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-17-bridge-1.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-17-bridge-1.jpeg" alt="Bridge geometry" width="400" /></a>
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-17-bridge-2.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-17-bridge-2.jpeg" alt="Bridge geometry" width="400" /></a>
 
 _The first version of the bridge_ 
 [Bridge code](https://github.com/SalvatorePreviti/js13k-2020/blob/release-v1.0.1/src/shaders/fragment.frag#L309-L325)
 
 We had an idea to make things quite "brutalist" - concrete and simple structures. This fits well with ray marching and our aesthetic preferences. The next thing Ben designed was an early version of the radio antenna/satellite dish structure. The antenna is build with a sphere that has been cut part-way up to produce the dish, along with some additional cylinders, sphere and a cuboid for the main structure.
 
-<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-18-antenna-1.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-18-antenna-1.jpeg" alt="Antenna 1" width="400px" /></a>
-<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-18-antenna-2.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-18-antenna-2.jpeg" alt="Antenna 2" width="400px" /></a>
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-18-antenna-1.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-18-antenna-1.jpeg" alt="Antenna 1" width="400" /></a>
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-18-antenna-2.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-18-antenna-2.jpeg" alt="Antenna 2" width="400" /></a>
 
 _The first version of the antenna, set in the first version of the island heightmap_
 [Antenna code](https://github.com/SalvatorePreviti/js13k-2020/blob/release-v1.0.1/src/shaders/fragment.frag#L380-L421)
@@ -97,11 +97,7 @@ The water surface color and normals are determined by a simple Fractional Browni
 
 - Example of water rendered with 1, 2, 3, 4 octaves
 
-<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/videos/water-octaves.gif" width="500px" height="332px" alt="Water octaves">
-
-- Experiments with water and noise:
-
-<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-20-experiments-with-water.png"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-20-experiments-with-water.png" width="500px" alt="Experiments with water"></a>
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/videos/water-octaves.gif" width="500" height="332" alt="Water octaves">
 
 ## Colours & Textures [Ben]
 
@@ -109,7 +105,7 @@ The colours of the island are simply based on the normal and altitude of the ren
 
 We also add some noise with the noise texture in order to make it a bit more interesting
 
-<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-26-island.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-26-island.jpeg" width="500px" alt="Island heightmap with texture"></a>
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-26-island.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-26-island.jpeg" width="500" alt="Island heightmap with texture"></a>
 
 [Code for the terrain texturing](https://github.com/SalvatorePreviti/js13k-2020/blob/release-v1.0.1/src/shaders/fragment.frag#L900-L904)
 
@@ -181,11 +177,11 @@ All those optimizations have of course a cost in terms of size, but by continuos
 
 - iterations count heatmap, without optimizations, 36fps :
 
-<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-09-08-full-iterations-count.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-08-full-iterations-count.jpeg" alt="Iterations count, without optimizations" width="500px" /></a>
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-09-08-full-iterations-count.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-08-full-iterations-count.jpeg" alt="Iterations count, without optimizations" width="500" /></a>
 
 - iterations count heatmap, with optimizations, 60fps :
 
-<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-09-08-optimized-iterations-count.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-08-optimized-iterations-count.jpeg" alt="Iterations count, with optimizations" width="500px" /></a>
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-09-08-optimized-iterations-count.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-08-optimized-iterations-count.jpeg" alt="Iterations count, with optimizations" width="500" /></a>
 
 ## Code golfing [Salvatore]
 
@@ -284,4 +280,4 @@ Yes, this png files is 1.2 megabytes, a jpeg screenshot of the game is around 20
 
 # Some random screenshots taken during the development
 
-<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/early/early-experiments-2.png"><img height="180" src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-2.png" alt="Early experiments" /></a> <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/early/early-experiments-before-materials.png"><img height="180" src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-before-materials.png" alt="Early experiments" /></a> <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/early/early-experiments-with-screens.png"><img height="180" src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-with-screens.png" alt="Early experiments" /></a> <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/early/early-experiments-3.png"><img height="180" src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-3.png" alt="Early experiments" /></a> <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/early/early-experiments-with-collision.png"><img height="180" src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-with-collision.png" alt="Early experiments" /></a> <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/early/early-experiments.png"><img height="180" src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments.png" alt="Early experiments" /></a> <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/early/early-experiments-4.png"><img height="180" src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-4.png" alt="Early experiments" /></a> <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/early/early-experiments-with-heightmap.png"><img height="180" src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-with-heightmap.png" alt="Early experiments" /></a>
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/early/early-experiments-2.png"><img height="180" src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-2.png" alt="Early experiments" /></a> <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/early/early-experiments-before-materials.png"><img height="180" src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-before-materials.png" alt="Early experiments" /></a> <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/early/early-experiments-with-screens.png"><img height="180" src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-with-screens.png" alt="Early experiments" /></a> <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/early/early-experiments-3.png"><img height="180" src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-3.png" alt="Early experiments" /></a> <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/early/early-experiments-with-collision.png"><img height="180" src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-with-collision.png" alt="Early experiments" /></a> <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/early/early-experiments.png"><img height="180" src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments.png" alt="Early experiments" /></a> <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/early/early-experiments-4.png"><img height="180" src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-4.png" alt="Early experiments" /></a> <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/early/early-experiments-with-heightmap.png"><img height="180" src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-with-heightmap.png" alt="Early experiments" /></a> <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-20-experiments-with-water.png"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-20-experiments-with-water.png" height="180" alt="Experiments with water"></a>
