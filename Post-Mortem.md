@@ -29,7 +29,8 @@ But as always, Ben and Salvatore enjoyed working together and also if this was a
 
 We met up on day 1 after work and after the theme (404) was announced and began deciding what we should build.
 
-The general linking of these things from 404 was ideas about finding things, being lost, Lost (the TV series), not knowing where you are. Combined with what we knew was possible with ray marching techniques, we settled on a Myst style adventure game on an island. Some sketches of what the island could look like and the idea for the start of the game (waking up in a Prison, finding a key to get out)
+The general linking of these things from 404 was ideas about finding things, being lost, Lost (the TV series), not knowing where you are. Combined with what we knew was possible with ray marching techniques, we settled on a Myst style adventure game on an island. Some sketches of what the island could look like and the idea for the start of the game (waking up in a Prison, finding a key to get out).
+Despite the fact that the theme 404 woulc connect very well also with a futuristic and hi-tech concept, and despite the fact that we both love cyberpunk and sci-fi, we tried to do something very far from it to not repeat ourselves given that the previous year our game [xx142-b2.exe](https://js13kgames.com/entries/xx142-b2exe) was heavily cyberpunk and sci-fi inspired.
 
 Ben created a Trello board to keep track of tasks and Salvatore wrote a script collecting all the ideas, features and texts.
 We based the development on the script and the board. Naturally, we changed several requirements during the development taking into consideration performance, time and size constraints or simply better ideas that came with time.
