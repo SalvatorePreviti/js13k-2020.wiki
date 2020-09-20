@@ -165,7 +165,7 @@ All those optimizations have of course a cost in terms of size, but by continuos
 
 ## Code golfing [Salvatore]
 
-<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-19-build-output.jpeg" alt="The build output" width="500px" />
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-19-build-output.png" alt="The build output" width="500px" />
 
 While for our previous game [xx142-b2.exe](https://js13kgames.com/entries/xx142-b2exe) we didn't have to put much energy in [code golfing](https://en.wikipedia.org/wiki/Code_golf), this time much more effort was required.
 
