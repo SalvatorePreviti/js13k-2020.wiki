@@ -1,6 +1,16 @@
-# Island Not Found - A Post-Mortem
+# ISLAND NOT FOUND - A Post-Mortem
 
-## Ray Marching [Salvatore and Ben]
+Island Not Found is a game by Ben Clark and Salvatore Previti for https://2020.js13kgames.com/
+
+PLAY IT HERE https://2020.js13kgames.com/entries/island-not-found
+
+MIT License, Ben Clark, Salvatore Previti, 2020
+
+https://www.linkedin.com/in/ben-clark-18bb3b20/
+
+https://www.linkedin.com/in/salvatorepreviti/
+
+## Ray Marching [Ben and Salvatore]
 
 The game is rendered primarily using a technique called "ray marching" or "sphere tracing". This is where you define the world as a mathematical function representing a distance to the nearest geometry. It is much more inefficient (in processing) than standard polygonal rasterization, but appears to be much more efficient in code size. Curved surfaces are easier to render with better fidelity and less overhead, since there is no triangulation involved.
 
@@ -24,7 +34,7 @@ We based the development on the script and the board. Naturally, we changed seve
 ## First Code [Salvatore]
 
 The first thing was to set up a comfortable development environment & build system for us, with some code already in development before the competition started.
-[https://github.com/vitejs/vite](vitejs) was used to have a very fast development environment with hot reload.
+[vitejs](https://github.com/vitejs/vite) was used to have a very fast development environment with hot reload.
 The "dev mode" showed FPS, time, rendering and other debug information while playing. On screen error details in case of compilation failure.
 With a little of custom code it was also possible to implement a fragment and texture hot reload, to keep the game state valid while reloading the shaders on save.
 The initial code included also a math and vector library and rudimentary camera controls so that we could start to build geometry and move around it.
@@ -46,7 +56,7 @@ Salvatore was working on using FBm fractal noise to generate an island height ma
 
 _An early render based on Salvatore's heightmap code_
 
-The final version of the terrain heightmap took 3 intense days, trying different algorithms and types of noise. In the end, a simplex noise paired with some manual adjustments and math tricks provided the best results. One key point is that once the terrain was marked as complete there was no way back, the famous [https://en.wikipedia.org/wiki/Butterfly_effect](Butterfly Effect) would have forced us to change again the positions of all the buildings over it on even a small change in the heightmap generation.
+The final version of the terrain heightmap took 3 intense days, trying different algorithms and types of noise. In the end, a simplex noise paired with some manual adjustments and math tricks provided the best results. One key point is that once the terrain was marked as complete there was no way back, the famous [Butterfly Effect](https://en.wikipedia.org/wiki/Butterfly_effect) would have forced us to change again the positions of all the buildings over it on even a small change in the heightmap generation.
 
 ## Chaos and noise [Salvatore]
 
@@ -100,7 +110,7 @@ Other colours/materials are defined by a global variable that is updated based o
 Ben did most of the work on the geometry
 (write about the prison, oil rig, the monument, the guard tower, the antenna console, the submarine)
 
-## Collision Detection [Salvatore and Ben]
+## Collision Detection [Ben and Salvatore]
 
 We didn't know if this could work, we had an idea on how roughly this could be done but we did not have any idea if it could work.
 Since day one, Plan B was to do a classic point and click adventure without freedom of movement if this was not possible to do.
@@ -147,11 +157,17 @@ Poor Salvatore is still not sleeping at night thinking at ways how to optimize s
 
 All those optimizations have of course a cost in terms of size, but by continuosly iterating between optimizing for code and speed the result was a good compromise between both.
 
+- iterations count, without optimizations:
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-08-full-iterations-count.jpeg" alt="Iterations count, without optimizations" width="500px" />
+
+- iterations count, with optimizations:
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-08-optimized-iterations-count.jpeg" alt="Iterations count, with optimizations" width="500px" />
+
 ## Code golfing [Salvatore]
 
 <img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-19-build-output.jpeg" alt="The build output" width="500px" />
 
-While for our previous game [https://js13kgames.com/entries/xx142-b2exe](xx142-b2.exe) we didn't have to put much energy in [https://en.wikipedia.org/wiki/Code_golf](code golfing), this time much more effort was required.
+While for our previous game [xx142-b2.exe](https://js13kgames.com/entries/xx142-b2exe) we didn't have to put much energy in [code golfing](https://en.wikipedia.org/wiki/Code_golf), this time much more effort was required.
 
 The biggest portion of the final bundle is occupied by the GLSL code. 
 To reuse functions, uniforms and variables across multiple shaders, the best solution was to have a single big file and switch the main function to use with a string replace when loading. The GLSL transpiler on the browser (ANGLE) already perform unused function elimination and constant folding, so it was not a concern to load unused variables and functions.
@@ -161,18 +177,17 @@ To reuse functions, uniforms and variables across multiple shaders, the best sol
 - `void main_p()` is the prerender shader, called every frame to render to texture.
 - `void main_m()` is the main shader, called every frame to render to screen.
 
-Our fragment.frag file has 1034 lines! Since this is a lot of GLSL code, [spglsl](https://github.com/SalvatorePreviti/spglsl), an experimental GLSL minifier written in C++ based on [https://github.com/google/angle](ANGLE) and compiled in WASM for NodeJS, was necessary to stay in the 13k limit. Unfortunately we didn't find any working or very powerful webgl2 (shader version 300 es) minifier around, so I made my own with constant folding, name mangling and basic dead code elimination.
+Our fragment.frag file has 1034 lines! Since this is a lot of GLSL code, [spglsl](https://github.com/SalvatorePreviti/spglsl), an experimental GLSL minifier written in C++ based on [ANGLE](https://github.com/google/angle) and compiled in WASM for NodeJS, was necessary to stay in the 13k limit. Unfortunately we didn't find any working or very powerful webgl2 (shader version 300 es) minifier around, so I made my own with constant folding, name mangling and basic dead code elimination.
 
 The good thing about ViteJS is that with the same configuration it bundles with rollup when compiling in release mode.
 With the addition of terser, babel and eslint (yes, even some eslint autofix rules to make the code smaller) and a lot of custom glue code we had a strong builder and minifier in our hands that even suprassed closure compiler for this specific codebase from our tests.
 Terser was also configured to mangle every object property starting with underscore, so we did not have to sacrifice code readability for code size too much.
 
-For zipping, [https://www.npmjs.com/package/adm-zip](adm-zip) monkey patched to use [https://www.npmjs.com/package/zopfli](zopfli) instead of zlib was used to reduce the zip file even more.
+For zipping, [adm-zip](https://www.npmjs.com/package/adm-zip) monkey patched to use [zopfli](https://www.npmjs.com/package/zopfli) instead of zlib was used to reduce the zip file even more.
 
 Changing a bit the source code of the Soundbox player also helped to save some more bytes in the final build.
 
 It was needed to do several rounds of refactoring every few changes to reduce the code size and optimize the performance.
-
 
 # Timeline
 
@@ -209,3 +224,30 @@ It was needed to do several rounds of refactoring every few changes to reduce th
 - [11 september] refactoring and optimizations, better lighthing, oil rig ramp lever, debugging and cleanup, OS13K trophy, endgame
 - [12 september] better lighting, small improvements and adjustment, final tests, RELEASE!!!
 - [13 september] Sleep.
+
+# Sources and credits:
+
+- https://github.com/SalvatorePreviti/js13k-2020 - The repository containing all the source codes.
+- https://www.iquilezles.org/www/index.htm - Thank you! Your articles are amazing, truly inspiring, and our shader code is heavily based on your work. And we love [ShaderToy](https://www.shadertoy.com/)!
+- https://github.com/mbitsnbites/soundbox - The tool that Ben used to compose the music.
+- http://mercury.sexy/hg_sdf/ by MERCURY - We used or adapted some functions from this amazing library. Thanks MERCURY!
+- https://www.shadertoy.com/view/Xl2XRW - We got inspiration from here for the water Fractional Brownian motion.
+- http://prng.di.unimi.it/ - We used xoshiro pseudorandom number generator to feed randomness to our virtual island.
+- https://developer.mozilla.org/ - for documentation
+- https://twitter.com/kostik13337 for helping us in testing and fixing the font for Linux
+
+# Packages and tools:
+
+- spglsl - https://github.com/SalvatorePreviti/spglsl experimental GLSL minifier based on [ANGLE](https://github.com/google/angle) project
+- vitejs - https://github.com/vitejs/vite an opinionated web dev build tool that serves your code via native ES Module imports during dev and bundles it with Rollup for production.
+- rollup - https://rollupjs.org/guide/en/ JavaScript module bundler
+- terser - https://github.com/terser/terser JavaScript minifier
+- esbuild - https://github.com/evanw/esbuild an extremely fast JS bundler (and TypeScript transpiler)
+- TypeScript - https://www.typescriptlang.org/
+- node-zopfli - https://github.com/pierreinglebert/node-zopfli ZOPFLI compressor for NodeJS
+- adm-zip - https://github.com/cthackers/adm-zip pure JavaScript implementation for zip data compression. We monkey patched it to use node-zopfli instead of zlib.
+- csso - https://github.com/css/csso css optimizer and minifier
+- clean-css - https://github.com/jakubpawlowicz/clean-css css optimizer and minifier
+- html-minifier - https://github.com/kangax/html-minifier HTML minifier
+- babel - https://babeljs.io/ a JS compiler, to add some minification additional steps
+- and NodeJS, GitHub, eslint, prettier, husky, lint-staged, chalk, and many others.
