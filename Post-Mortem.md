@@ -22,25 +22,26 @@ Earlier in the year we were working on a demo using these techniques and had lea
 
 However, with what we had learned, Salvatore suggested we should use the techniques for our next js13k entry and try to blow everyone's mind with what's possible within the size limit.
 
-There are not many games around based on raymarching around, so we were not sure we could make this work especially in only one month.
-But as always, Ben and Salvatore enjoyed working together and also if this was an hard project with a very tight timeline it was 100% fun during the whole development time.
+There are not many games around based on raymarching, so we were not sure we could make this work especially in the limited amount of time we had.
+As always, we deeply enjoyed working together and we are really happy of what we could achieve.
 
 ## Ideas [Ben and Salvatore]
 
 We met up on day 1 after work and after the theme (404) was announced and began deciding what we should build.
 
 The general linking of these things from 404 was ideas about finding things, being lost, Lost (the TV series), not knowing where you are. Combined with what we knew was possible with ray marching techniques, we settled on a Myst style adventure game on an island. Some sketches of what the island could look like and the idea for the start of the game (waking up in a Prison, finding a key to get out).
-Despite the fact that the theme 404 woulc connect very well also with a futuristic and hi-tech concept, and despite the fact that we both love cyberpunk and sci-fi, we tried to do something very far from it to not repeat ourselves given that the previous year our game [xx142-b2.exe](https://js13kgames.com/entries/xx142-b2exe) was heavily cyberpunk and sci-fi inspired.
+
+Despite the fact that the theme 404 would connect very well also with a futuristic and hi-tech concept, we tried to do something different, considering also that in 2019 we submitted the cyberpunk/sci-fi inspired game [xx142-b2.exe](https://js13kgames.com/entries/xx142-b2exe).
 
 Ben created a Trello board to keep track of tasks and Salvatore wrote a script collecting all the ideas, features and texts.
 We based the development on the script and the board. Naturally, we changed several requirements during the development taking into consideration performance, time and size constraints or simply better ideas that came with time.
 
 ## First Code [Salvatore]
 
-The first thing was to set up a comfortable development environment & build system for us, with some code already in development before the competition started.
-[vitejs](https://github.com/vitejs/vite) was used to have a very fast development environment with hot reload.
-The "dev mode" showed FPS, time, rendering and other debug information while playing. On screen error details in case of compilation failure.
-With a little of custom code it was also possible to implement a fragment and texture hot reload, to keep the game state valid while reloading the shaders on save.
+The first thing was to set up a comfortable development environment & build system for us.
+[vitejs](https://github.com/vitejs/vite) was used to have a very fast dev mode with hot reload.
+The dev mode showed FPS, time, rendering and other debug information while playing. On screen error details in case of error.
+With a little of custom code it was also possible to implement a fragment and texture hot reload, to keep the game state valid while reloading the shaders on file change.
 The initial code included also a math and vector library and rudimentary camera controls so that we could start to build geometry and move around it.
 
 ## The island [Ben and Salvatore]
@@ -62,17 +63,18 @@ _An early render based on Salvatore's heightmap code_
 
 The final version of the terrain heightmap took 3 intense days, trying different algorithms and types of noise. In the end, a simplex noise paired with some manual adjustments and math tricks provided the best results. One key point is that once the terrain was marked as complete there was no way back, the famous [Butterfly Effect](https://en.wikipedia.org/wiki/Butterfly_effect) would have forced us to change again the positions of all the buildings over it on even a small change in the heightmap generation.
 
-- The final heightmap. In game is a 4096x4096 pixels texture with a float from 0 to 1 encoded in the RGBA channels.
-
 <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/final-heightmap.png"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/final-heightmap.png" alt="Final heightmap" width="500" /></a>
+
+_The final heightmap. In game is a 4096x4096 pixels texture with a float from 0 to 1 encoded in the RGBA channels_
 
 ## Chaos and noise [Salvatore]
 
 To feed the island with a bit of entropy a pseudorandom generator was used to fill a texture with noise. We used that texture for several things, including the heightmap generation. An optimization trick used is to store in green, blue and alpha channels the neighbour values of the red channel so with a single texel fetch is possible to know what are the values of the neighbour cells. Xoshiro pseudorandom generator was adopted because is very small in code size and provided a good random distribution compared to other tested algorithms.
 Since the shape of the island depends precisely on all the pixels in this texture, we were very careful also during refactoring to not change it.
 
-- A detail of the noise texture with its channels. R, G, B and A in white.
 <img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/videos/noise.gif" width="310" height="264" alt="Noise channels">
+
+_A detail of the noise texture with its channels. R, G, B and A in white._
 
 ## Geometry [Ben]
 
@@ -100,11 +102,11 @@ Because it is a flat plane, it is easier and cheaper to ray-trace rather than ra
 
 We then take the closer of (geometry, sea) and render that. Where they are very close together we render the sea with some transparency using the computed distance to drive the transparency.
 
-The water surface color and normals are determined by a simple Fractional Brownian motion with few octaves computed in the main shader once per pixel, reducing the octaves the more a pixel is near the horizon to optimize performance. The random texture with hardware mipmap linear interpolation is used to feed the FBm.
-
-- Example of water rendered with 1, 2, 3, 4 octaves
+The water surface color and normals are determined by a simple Fractional Brownian motion with few octaves computed in the main shader once per pixel, reducing the octaves the more a pixel is near the horizon to optimize performance. The random texture is used to feed the FBm.
 
 <img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/videos/water-octaves.gif" width="500" height="332" alt="Water octaves">
+
+_Example of water rendered with 1, 2, 3, 4 octaves_
 
 ## Colours & Textures [Ben]
 
@@ -182,13 +184,13 @@ Poor Salvatore is still not sleeping at night thinking at ways how to optimize s
 
 All those optimizations have of course a cost in terms of size, but by continuosly iterating between optimizing for code and speed the result was a good compromise between both.
 
-- iterations count heatmap, without optimizations, 36fps :
-
 <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-09-08-full-iterations-count.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-08-full-iterations-count.jpeg" alt="Iterations count, without optimizations" width="500" /></a>
 
-- iterations count heatmap, with optimizations, 60fps :
+_iterations count heatmap, without optimizations, 36fps_
 
 <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-09-08-optimized-iterations-count.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-08-optimized-iterations-count.jpeg" alt="Iterations count, with optimizations" width="500" /></a>
+
+_iterations count heatmap, with optimizations, 60fps_
 
 ## Code golfing [Salvatore]
 
