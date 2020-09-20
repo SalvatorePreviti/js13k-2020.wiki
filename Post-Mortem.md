@@ -175,11 +175,11 @@ Poor Salvatore is still not sleeping at night thinking at ways how to optimize s
 
 All those optimizations have of course a cost in terms of size, but by continuosly iterating between optimizing for code and speed the result was a good compromise between both.
 
-- iterations count, without optimizations:
+- iterations count heatmap, without optimizations, 36fps :
 
 <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-09-08-full-iterations-count.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-08-full-iterations-count.jpeg" alt="Iterations count, without optimizations" width="500px" /></a>
 
-- iterations count, with optimizations:
+- iterations count heatmap, with optimizations, 60fps :
 
 <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-09-08-optimized-iterations-count.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-08-optimized-iterations-count.jpeg" alt="Iterations count, with optimizations" width="500px" /></a>
 
