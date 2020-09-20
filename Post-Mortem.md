@@ -67,6 +67,9 @@ The final version of the terrain heightmap took 3 intense days, trying different
 To feed the island with a bit of entropy a pseudorandom generator was used to fill a texture with noise. We used that texture for several things, including the heightmap generation. An optimization trick used is to store in green, blue and alpha channels the neighbour values of the red channel so with a single texel fetch is possible to know what are the values of the neighbour cells. Xoshiro pseudorandom generator was adopted because is very small in code size and provided a good random distribution compared to other tested algorithms.
 Since the shape of the island depends precisely on all the pixels in this texture, we were very careful also during refactoring to not change it.
 
+- A detail of the noise texture with its channels. R, G, B and A in yellow.
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/videos/noise.gif" width="500" height="500" alt="Noise channels">
+
 ## Geometry [Ben]
 
 Ben's primary role was creating geometry for the game. Armed with the simple primitives of Sphere, Cuboids and Cylinders, the first thing he built was a bridge that could be rendered with a customisable number of "segments". The bridge is made our of just cylinders and cuboids. We use a technique possible in raymarching to divide the world up and repeat geometry efficiently, essentially performing a "modulus" on the world position so that it repeats.
