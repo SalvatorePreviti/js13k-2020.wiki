@@ -89,7 +89,7 @@ Because it is a flat plane, it is easier and cheaper to ray-trace rather than ra
 
 We then take the closer of (geometry, sea) and render that. Where they are very close together we render the sea with some transparency using the computed distance to drive the transparency.
 
-The water surface color and normals are determined by a simple Fractional Brownian motion with few octaves computed inthe main shader once per pixel, reducing the octaves the more a pixel is near the horizon to optimize performance. The random texture with hardware mipmap linear interpolation is used to seed the FBm.
+The water surface color and normals are determined by a simple Fractional Brownian motion with few octaves computed in the main shader once per pixel, reducing the octaves the more a pixel is near the horizon to optimize performance. The random texture with hardware mipmap linear interpolation is used to feed the FBm.
 
 ## Colours & Textures [Ben]
 
@@ -252,8 +252,19 @@ It was needed to do several rounds of refactoring every few changes to reduce th
 - babel - https://babeljs.io/ a JS compiler, to add some minification additional steps
 - and NodeJS, GitHub, eslint, prettier, husky, lint-staged, chalk, and many others.
 
-# All the source code in a single picture
+# All the game code in a single picture
 
-Yes, this png files is 1.2 megabytes, a jpeg screenshot of the game is around 200k. The whole game 12.8k (zipped), 29.3k (unzipped). 
+Yes, this png files is 1.2 megabytes, a jpeg screenshot of the game is around 200k. The whole game is 12.8k (zipped), 29.3k (unzipped). 
 
 <img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/all-source-code.png" alt="The source code" />
+
+# Some random screenshots taken during the development
+
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-2.png" alt="Early experiments" />
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-before-materials.png" alt="Early experiments" />
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-with-screens.png" alt="Early experiments" />
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-3.png" alt="Early experiments" />
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-with-collision.png" alt="Early experiments" />
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments.png" alt="Early experiments" />
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-4.png" alt="Early experiments" />
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/early/early-experiments-with-heightmap.png" alt="Early experiments" />
