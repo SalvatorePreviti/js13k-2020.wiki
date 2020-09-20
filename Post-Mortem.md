@@ -45,14 +45,14 @@ Since we had to make an island, we decided to work on that first. Salvatore was 
 
 Ben initially used a downloaded island heightmap image and got that rendering
 
-<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-16-island-first-render.jpeg" alt="First render of an Island" width="500px" />
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-16-island-first-render.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-16-island-first-render.jpeg" alt="First render of an Island" width="500px" /></a>
 
 _First rendering based on a heightmap image_
 
 
 Salvatore was working on using FBm fractal noise to generate an island height map procedurally. We flip-flopped between generating it within the main shader and generating it in javascript. Generating it within the shader seemed to be too slow as you need to recalculate all the noise every iterations of the ray-march loop, of which there can be hundreds per pixel. Generating it in javascript seemed to require too much code and too much loading time. In the end Salvatore settled on generating a heightmap texture with a shader and passing that to the main render shader, so we only needed to generate the texture once.
 
-<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-18-island-generated-heightmap.jpeg" alt="Early heightmap generation" width="500px" />
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-18-island-generated-heightmap.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-18-island-generated-heightmap.jpeg" alt="Early heightmap generation" width="500px" /></a>
 
 _An early render based on Salvatore's heightmap code_
 
@@ -67,16 +67,16 @@ Since the shape of the island depends precisely on all the pixels in this textur
 
 Ben's primary role was creating geometry for the game. Armed with the simple primitives of Sphere, Cuboids and Cylinders, the first thing he built was a bridge that could be rendered with a customisable number of "segments". The bridge is made our of just cylinders and cuboids. We use a technique possible in raymarching to divide the world up and repeat geometry efficiently, essentially performing a "modulus" on the world position so that it repeats.
 
-<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-17-bridge-1.jpeg" alt="Bridge geometry" width="400px" />
-<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-17-bridge-2.jpeg" alt="Bridge geometry" width="400px" />
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-17-bridge-1.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-17-bridge-1.jpeg" alt="Bridge geometry" width="400px" /></a>
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-17-bridge-2.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-17-bridge-2.jpeg" alt="Bridge geometry" width="400px" /></a>
 
 _The first version of the bridge_ 
 [Bridge code](https://github.com/SalvatorePreviti/js13k-2020/blob/release-v1.0.1/src/shaders/fragment.frag#L309-L325)
 
 We had an idea to make things quite "brutalist" - concrete and simple structures. This fits well with ray marching and our aesthetic preferences. The next thing Ben designed was an early version of the radio antenna/satellite dish structure. The antenna is build with a sphere that has been cut part-way up to produce the dish, along with some additional cylinders, sphere and a cuboid for the main structure.
 
-<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-18-antenna-1.jpeg" alt="Antenna 1" width="400px" />
-<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-18-antenna-2.jpeg" alt="Antenna 2" width="400px" />
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-18-antenna-1.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-18-antenna-1.jpeg" alt="Antenna 1" width="400px" /></a>
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-18-antenna-2.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-18-antenna-2.jpeg" alt="Antenna 2" width="400px" /></a>
 
 _The first version of the antenna, set in the first version of the island heightmap_
 [Antenna code](https://github.com/SalvatorePreviti/js13k-2020/blob/release-v1.0.1/src/shaders/fragment.frag#L380-L421)
@@ -91,13 +91,15 @@ We then take the closer of (geometry, sea) and render that. Where they are very 
 
 The water surface color and normals are determined by a simple Fractional Brownian motion with few octaves computed in the main shader once per pixel, reducing the octaves the more a pixel is near the horizon to optimize performance. The random texture with hardware mipmap linear interpolation is used to feed the FBm.
 
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-20-experiments-with-water.png"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-20-experiments-with-water.png" width="400px" alt="Experiments with water"></a>
+
 ## Colours & Textures [Ben]
 
 The colours of the island are simply based on the normal and altitude of the render point. we mix between green and brown based on the dot-product of the normal to the vertical (essentially: more flat = more green, the more vertical = more brown) We then mix this with a sand colour based on the altitude (y-axis) of the point.
 
 We also add some noise with the noise texture in order to make it a bit more interesting
 
-<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-26-island.jpeg" width="500px" alt="Island heightmap with texture">
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-08-26-island.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-26-island.jpeg" width="500px" alt="Island heightmap with texture"></a>
 
 [Code for the terrain texturing](https://github.com/SalvatorePreviti/js13k-2020/blob/release-v1.0.1/src/shaders/fragment.frag#L900-L904)
 
@@ -158,10 +160,10 @@ Poor Salvatore is still not sleeping at night thinking at ways how to optimize s
 All those optimizations have of course a cost in terms of size, but by continuosly iterating between optimizing for code and speed the result was a good compromise between both.
 
 - iterations count, without optimizations:
-<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-08-full-iterations-count.jpeg" alt="Iterations count, without optimizations" width="500px" />
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-09-08-full-iterations-count.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-08-full-iterations-count.jpeg" alt="Iterations count, without optimizations" width="500px" /></a>
 
 - iterations count, with optimizations:
-<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-08-optimized-iterations-count.jpeg" alt="Iterations count, with optimizations" width="500px" />
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/2020-09-08-optimized-iterations-count.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-09-08-optimized-iterations-count.jpeg" alt="Iterations count, with optimizations" width="500px" /></a>
 
 ## Code golfing [Salvatore]
 
@@ -169,7 +171,7 @@ All those optimizations have of course a cost in terms of size, but by continuos
 
 While for our previous game [xx142-b2.exe](https://js13kgames.com/entries/xx142-b2exe) we didn't have to put much energy in [code golfing](https://en.wikipedia.org/wiki/Code_golf), this time much more effort was required.
 
-The biggest portion of the final bundle is occupied by the GLSL code. 
+A large portion of the final bundle is occupied by the GLSL code. 
 To reuse functions, uniforms and variables across multiple shaders, the best solution was to have a single big file and switch the main function to use with a string replace when loading. The GLSL transpiler on the browser (ANGLE) already perform unused function elimination and constant folding, so it was not a concern to load unused variables and functions.
 
 - `void main_h()` is the heightmap shader, called only once at startup to render to texture.
