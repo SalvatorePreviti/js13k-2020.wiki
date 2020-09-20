@@ -251,3 +251,9 @@ It was needed to do several rounds of refactoring every few changes to reduce th
 - html-minifier - https://github.com/kangax/html-minifier HTML minifier
 - babel - https://babeljs.io/ a JS compiler, to add some minification additional steps
 - and NodeJS, GitHub, eslint, prettier, husky, lint-staged, chalk, and many others.
+
+# All the source code in a single picture
+
+Yes, this png files is 1.2 megabytes, a jpeg screenshot of the game is around 200k. The whole game 12.8k (zipped), 29.3k (unzipped). 
+
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/all-source-code.png" alt="The source code" />
