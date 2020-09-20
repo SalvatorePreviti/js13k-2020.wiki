@@ -95,9 +95,9 @@ We then take the closer of (geometry, sea) and render that. Where they are very 
 
 The water surface color and normals are determined by a simple Fractional Brownian motion with few octaves computed in the main shader once per pixel, reducing the octaves the more a pixel is near the horizon to optimize performance. The random texture with hardware mipmap linear interpolation is used to feed the FBm.
 
-- Example of water rendered with 1, 2, 3, 4 and 5 octaves
+- Example of water rendered with 1, 2, 3, 4 octaves
 
-<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/videos/water-octaves.gif" width="808px" height="537px" alt="Water octaves">
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/videos/water-octaves.gif" width="500px" height="332px" alt="Water octaves">
 
 - Experiments with water and noise:
 
