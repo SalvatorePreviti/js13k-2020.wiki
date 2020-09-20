@@ -182,14 +182,14 @@ It was needed to do several rounds of refactoring every few changes to reduce th
 - [15 august] pipeline and dev tools, camera, raymarching
 - [16 august] heightmap png texture and rendering
 - [17 august] heightmap, materials, bridge, monument, camera improvements
-- [18 august] heightmap, noise texture, raymarching optimizations
+- [18 august] heightmap, noise texture, raymarching improvements
 - [19 august] water raytracing, raymarching improvements
 - [20 august] water FBm, the prison, the bridge, colours
 - [21 august] fog, optimizations
 - [22 august] player initial position, door, key, objects and animations
 - [23 august] integration with soundbox, initial work on the collider, spglsl
 - [24 august] spglsl, merged shader, collisions experiments
-- [25 august] better lighting and fog, water specular, water optimizations and improvements, realtime shadows
+- [25 august] better lighting and fog, water specular, water improvements, realtime shadows
 - [26 august] better lighting, final heightmap, final location for existing geometries, collisions
 - [27 august] collisions, flashlight
 - [28 august] torch item, oil rig, collisions, final script
