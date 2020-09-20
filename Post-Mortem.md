@@ -136,6 +136,7 @@ Based on the bottom 32 (actually the top 32 because the texture appears inverted
 
 All the game logic and animations logic fits in a simple and straightforward state machine implemented as an object in JavaScript.
 Rendering is decoupled from the game logic and we pass the state of the various levers, doors, bridges through uniforms values to the shader at every frame.
+Text on screen is a div with position absolute over the 3D canvas that gets updated in JavaScript depending on the player position or game state.
 This implementation makes extremely easy also to save and load the current game state by serializing and deserializing the state machines.
 
 (how the gameplay works, animations & game objects state machine details)
