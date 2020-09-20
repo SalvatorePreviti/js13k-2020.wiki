@@ -12,19 +12,22 @@ Earlier in the year we were working on a demo using these techniques and had lea
 
 However, with what we had learned, Salvatore suggested we should use the techniques for our next js13k entry and try to blow everyone's mind with what's possible within the size limit.
 
-## Before Day 1
-
-Knowing that we would be using a very large shader for all of our rendering, Salvatore has been looking at shader minification. He built [spglsl](https://github.com/SalvatorePreviti/spglsl) which would later become an integral part of our build pipeline.
-
-## Ideas
+## Ideas [Ben and Salvatore]
 
 We met up on day 1 after work and after the theme (404) was announced and began deciding what we should build.
 
 The general linking of these things from 404 was ideas about finding things, being lost, Lost (the TV series), not knowing where you are. Combined with what we knew was possible with ray marching techniques, we settled on a Myst style adventure game on an island. Some sketches of what the island could look like and the idea for the start of the game (waking up in a Prison, finding a key to get out)
 
+Ben created a Trello board to keep track of tasks and Salvatore wrote a script collecting all the ideas, features and texts.
+We based the development on the script and the board. Naturally, we changed several requirements during the development taking into consideration performance, time and size constraints or simply better ideas that came with time.
+
 ## First Code [Salvatore]
 
-Salvatore set up a development & build framework for us. It showed the FPS, rendering and debug information while playing. It also had a Vector library and rudimentary camera controls so that we could start to build geometry and move around it. The build step also minified the code and shaders and output a final zopfli zipped bundle and the size we had available.
+The first thing was to set up a comfortable development environment & build system for us, with some code already in development before the competition started.
+[https://github.com/vitejs/vite](vitejs) was used to have a very fast development environment with hot reload.
+The "dev mode" showed FPS, time, rendering and other debug information while playing. On screen error details in case of compilation failure.
+With a little of custom code it was also possible to implement a fragment and texture hot reload, to keep the game state valid while reloading the shaders on save.
+The initial code included also a math and vector library and rudimentary camera controls so that we could start to build geometry and move around it.
 
 ## The island [Ben and Salvatore]
 
@@ -37,18 +40,18 @@ Ben initially used a downloaded island heightmap image and got that rendering
 _First rendering based on a heightmap image_
 
 
-Salvatore was working on using FBM noise to generate an island height map procedurally. We flip-flopped between generating it within the main shader and generating it in javascript. Generating it within the shader seemed to be too slow as you need to recalculate all the noise every iterations of the ray-march loop, of which there can be hundreds per pixel. Generating it in javascript seemed to require too much code. In the end Salvatore settled on generating a heightmap texture with a shader and passing that to the main render shader, so we only needed to generate the texture once.
+Salvatore was working on using FBm fractal noise to generate an island height map procedurally. We flip-flopped between generating it within the main shader and generating it in javascript. Generating it within the shader seemed to be too slow as you need to recalculate all the noise every iterations of the ray-march loop, of which there can be hundreds per pixel. Generating it in javascript seemed to require too much code and too much loading time. In the end Salvatore settled on generating a heightmap texture with a shader and passing that to the main render shader, so we only needed to generate the texture once.
 
 <img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/2020-08-18-island-generated-heightmap.jpeg" alt="Early heightmap generation" width="500px" />
 
 _An early render based on Salvatore's heightmap code_
 
-The final version of the terrain heightmap took 3 intense days of development, trying different algorithms and types of noise. In the end, a simplex noise paired with some manual adjustments and math tricks provided the best result. One key point is that once the terrain was marked as complete there was no way back, since is a fractal, the famous [https://en.wikipedia.org/wiki/Butterfly_effect](Butterfly Effect) would have prevented any change, forcing us to change again the positions of all the buildings over it.
+The final version of the terrain heightmap took 3 intense days, trying different algorithms and types of noise. In the end, a simplex noise paired with some manual adjustments and math tricks provided the best results. One key point is that once the terrain was marked as complete there was no way back, the famous [https://en.wikipedia.org/wiki/Butterfly_effect](Butterfly Effect) would have forced us to change again the positions of all the buildings over it on even a small change in the heightmap generation.
 
 ## Chaos and noise [Salvatore]
 
-To feed the island with a bit of entropy Salvatore used a pseudorandom generator to fill a texture with random data. We used that texture for several things, including the heightmap generation. An optimization trick used is to store in GBA channels the neighbour values of R so with a single texel fetch is possible to know what are the random values of the neighbour elements. Xoshiro pseudorandom generator was adopted because is very small in code size and provided best results compared to other tested algorithms.
-Since the shape of the island depends precisely on all the pixels in this texture, we were very careful also during refactoring to not change the generated texture.
+To feed the island with a bit of entropy a pseudorandom generator was used to fill a texture with noise. We used that texture for several things, including the heightmap generation. An optimization trick used is to store in green, blue and alpha channels the neighbour values of the red channel so with a single texel fetch is possible to know what are the values of the neighbour cells. Xoshiro pseudorandom generator was adopted because is very small in code size and provided a good random distribution compared to other tested algorithms.
+Since the shape of the island depends precisely on all the pixels in this texture, we were very careful also during refactoring to not change it.
 
 ## Geometry [Ben]
 
@@ -68,7 +71,7 @@ We had an idea to make things quite "brutalist" - concrete and simple structures
 _The first version of the antenna, set in the first version of the island heightmap_
 [Antenna code](https://github.com/SalvatorePreviti/js13k-2020/blob/release-v1.0.1/src/shaders/fragment.frag#L380-L421)
 
-## The Sea [Salvatore]
+## The Ocean [Salvatore]
 
 The sea is a flat axis-aligned plane. We lift the sea up and down entirely in order to simulate waves with sin(time).
 
@@ -76,9 +79,9 @@ Because it is a flat plane, it is easier and cheaper to ray-trace rather than ra
 
 We then take the closer of (geometry, sea) and render that. Where they are very close together we render the sea with some transparency using the computed distance to drive the transparency.
 
-The water surface color and normals are determined by a simple Fractional Brownian motion with few octaves, reducing the octaves the more a pixel is near the horizon, to optimize performance. The random texture is used to seed the FBm.
+The water surface color and normals are determined by a simple Fractional Brownian motion with few octaves computed inthe main shader once per pixel, reducing the octaves the more a pixel is near the horizon to optimize performance. The random texture with hardware mipmap linear interpolation is used to seed the FBm.
 
-## Colours & Textures [Salvatore and Ben]
+## Colours & Textures [Ben]
 
 The colours of the island are simply based on the normal and altitude of the render point. we mix between green and brown based on the dot-product of the normal to the vertical (essentially: more flat = more green, the more vertical = more brown) We then mix this with a sand colour based on the altitude (y-axis) of the point.
 
@@ -116,9 +119,9 @@ Based on the bottom 32 (actually the top 32 because the texture appears inverted
 
 (how the gameplay works, animations & game objects)
 
-## the mini-game [Salvatore and Ben]
+## the mini-game [Ben and Salvatore]
 
-(how we did the mini-game)
+(how we did the mini-game and the screen textures)
 
 ## The music [Ben]
 
@@ -150,7 +153,7 @@ All those optimizations have of course a cost in terms of size, but by continuos
 
 While for our previous game [https://js13kgames.com/entries/xx142-b2exe](xx142-b2.exe) we didn't have to put much energy in [https://en.wikipedia.org/wiki/Code_golf](code golfing), this time much more effort was required.
 
-The biggest portion of the final bundle is occupied by the GLSL code. Our fragment.frag file has 1034 lines!
+The biggest portion of the final bundle is occupied by the GLSL code. 
 To reuse functions, uniforms and variables across multiple shaders, the best solution was to have a single big file and switch the main function to use with a string replace when loading. The GLSL transpiler on the browser (ANGLE) already perform unused function elimination and constant folding, so it was not a concern to load unused variables and functions.
 
 - `void main_h()` is the heightmap shader, called only once at startup to render to texture.
@@ -158,10 +161,7 @@ To reuse functions, uniforms and variables across multiple shaders, the best sol
 - `void main_p()` is the prerender shader, called every frame to render to texture.
 - `void main_m()` is the main shader, called every frame to render to screen.
 
-Since this is a lot of GLSL code, [spglsl](https://github.com/SalvatorePreviti/spglsl), an experimental GLSL minifier written in C++ based on [https://github.com/google/angle](ANGLE) and compiled in WASM for NodeJS, was necessary to stay in the 13k limit. Unfortunately we didn't find any working or very powerful webgl2 (shader version 300 es) minifier around, so I made my own with constant folding, name mangling and basic dead code elimination.
-
-[https://github.com/vitejs/vite](vitejs) was used to have a very fast development environment with hot reload.
-With a little of custom code it was also possible to implement a fragment and texture hot reload, to keep the game state valid while refreshing the shaders.
+Our fragment.frag file has 1034 lines! Since this is a lot of GLSL code, [spglsl](https://github.com/SalvatorePreviti/spglsl), an experimental GLSL minifier written in C++ based on [https://github.com/google/angle](ANGLE) and compiled in WASM for NodeJS, was necessary to stay in the 13k limit. Unfortunately we didn't find any working or very powerful webgl2 (shader version 300 es) minifier around, so I made my own with constant folding, name mangling and basic dead code elimination.
 
 The good thing about ViteJS is that with the same configuration it bundles with rollup when compiling in release mode.
 With the addition of terser, babel and eslint (yes, even some eslint autofix rules to make the code smaller) and a lot of custom glue code we had a strong builder and minifier in our hands that even suprassed closure compiler for this specific codebase from our tests.
@@ -171,4 +171,41 @@ For zipping, [https://www.npmjs.com/package/adm-zip](adm-zip) monkey patched to 
 
 Changing a bit the source code of the Soundbox player also helped to save some more bytes in the final build.
 
-It was needed to do several rounds of refactoring to minify the code every few changes, together with the performance optimizations.
+It was needed to do several rounds of refactoring every few changes to reduce the code size and optimize the performance.
+
+
+# Timeline
+
+- [before day 1] experiments with ANGLE, experiments with ViteJS and the build system, vector library, study of raymarching.
+- [13 august] brainstorming, drawings
+- [14 august] pipeline and dev tools
+- [15 august] pipeline and dev tools, camera, raymarching
+- [16 august] heightmap png texture and rendering
+- [17 august] heightmap, materials, bridge, monument, camera improvements
+- [18 august] heightmap, noise texture, raymarching optimizations
+- [19 august] water raytracing, raymarching improvements
+- [20 august] water FBm, the prison, the bridge, colours
+- [21 august] fog, optimizations
+- [22 august] player initial position, door, key, objects and animations
+- [23 august] integration with soundbox, initial work on the collider, spglsl
+- [24 august] spglsl, merged shader, collisions experiments
+- [25 august] better lighting and fog, water specular, water optimizations and improvements, realtime shadows
+- [26 august] better lighting, final heightmap, final location for existing geometries, collisions
+- [27 august] collisions, flashlight
+- [28 august] torch item, oil rig, collisions, final script
+- [29 august] sun in the sky, antenna and antenna console
+- [30 august] computer screens, antenna and door animations, all the script main elements, size improvements, monument animation
+- [31 august] better lighting and shadow, guard tower, elevator, floppy disk, main menu
+- [1 september] prerender texture, menu 
+- [2 september] prerender texture, texturing, multiple materials and colours
+- [3 september] speed and size optimizations, camera rumble, clamp camera position, save and load
+- [4 september] better lighting
+- [5 september] better shadows in water, submarine, save and load, frequency minigame, song, size optimizations
+- [6 september] size optimizations, camera fixes, elevator dents, console colors, menu improvements
+- [7 september] delayed ending, better music, mipmaps generation, better spglsl mangling algorithm
+- [8 september] better rendering quality, head-bob, geometry final touches and colours, music volume slider
+- [9 september] performance and size optimization, rendering quality improvements
+- [10 september] disable load and save when needed, size optimizations
+- [11 september] refactoring and optimizations, better lighthing, oil rig ramp lever, debugging and cleanup, OS13K trophy, endgame
+- [12 september] better lighting, small improvements and adjustment, final tests, RELEASE!!!
+- [13 september] Sleep.
