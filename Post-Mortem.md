@@ -129,9 +129,9 @@ Ben did most of the work on the geometry
 
 ## Collision Detection [Ben and Salvatore]
 
+Collision detection of the player with the surrounding world is performed on the GPU.
 We didn't know if this could work, we had an idea on how roughly this could be done but we did not have any idea if it could work.
 Since day one, Plan B was to do a classic point and click adventure without freedom of movement if this was not possible to do.
-
 We achieved our collision detection algorithm during a live pairing sessions, and then iterated upon separately.
 
 Salvatore initially set up the code infrastructure so that we could separately render a smaller texture based on the distance function in the shader. After a lot of trial and error, we decided to render a 128x128 image which is a Cylinder of points around the player, representing the distance from nearest object.
@@ -141,6 +141,10 @@ Based on the bottom 32 (actually the top 32 because the texture appears inverted
 
 [Collision Shader code](https://github.com/SalvatorePreviti/js13k-2020/blob/release-v1.0.1/src/shaders/fragment.frag#L965-L972)  
 [Collision Resolution code](https://github.com/SalvatorePreviti/js13k-2020/blob/release-v1.0.1/src/collider.ts#L56-L94)
+
+_Example of collision inside the prison. The small black rectangle on the bottom left is what the collider sees. Green blobs indicates a collision_
+
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/videos/collisions.gif" width="400" height="262" alt="Collision texture">
 
 ## Gameplay [Ben]
 
