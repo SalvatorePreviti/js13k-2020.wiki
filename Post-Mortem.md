@@ -170,7 +170,7 @@ We were very surprised and happy that the elevator worked without any special co
 
 <img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/geometry-submarine.png" width="500" alt="submarine">
 
-The submarine was a late addition as we needed to come up with an end-game and a way to escape the island. It uses a smooth-minimum operation to smoothly combine cylinders, cuboids and an elongated-cylinder
+The submarine was a late addition as we needed to come up with an end-game and a way to escape the island. It uses a smooth-minimum operation to smoothly combine an elongated sphere(for the body), cuboids (for the tail) and an elongated-cylinder (for the protrusion at the top)
 
 ## Collision Detection [Ben and Salvatore]
 
