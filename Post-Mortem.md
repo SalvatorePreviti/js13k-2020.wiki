@@ -223,8 +223,10 @@ We used an Intel integrated GPU on a MacBook pro during development, testing fro
 The easiest one was to use "cone tracing" instead of just sphere tracing, incrementing the epsilon used to detect the surface hit condition with the distance from the camera.
 This made the code more complex in several points, including the material detection, but ensured a faster render time.
 
-The biggest improvement, however, was obtained by prerendering the distance from the camera on a smaller texture (256x256) every frame using a larger initial epsilon (the size of the pixel plus another small epsilon).
-This allowed to begin the raymarching iteration for a block of pixels from a known shared minimum distance in the main render instead of starting every time from the camera position.
+Another technique we employed is to wrap every main geometry with "fuzzy" hierarchical bounding spheres and cylinders culling.
+Those bounds are cheap to calculate and allow to skip the computation of complex geometries when not visible from the current fragment.
+
+The biggest improvement, however, was obtained by prerendering the distance from the camera on a smaller texture (256x256) every frame using a larger initial epsilon (the size of the pixel plus another small epsilon). This allowed to begin the raymarching iteration for a block of pixels from a known shared minimum distance in the main render instead of starting every time from the camera position.
 
 GLSL code was refactored multiple times to keep the framerate between 40 to 60 FPS.
 
