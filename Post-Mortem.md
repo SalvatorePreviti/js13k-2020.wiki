@@ -161,7 +161,9 @@ The oil rig is the most complex geometry in the game, but is again simply produc
 
 <img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/geometry-guard-tower.png" width="500" alt="guard tower">
 
-The guard tower is made almost entirely of cylinders. The holes cut into it are made with combinations of space and angle repetition. The elevator needed no special code to work - the collision detection simply worked. We needed to show some movement of the elevator however, so we added the cuts into the elevator shaft to make the movement clearer.
+The guard tower is made almost entirely of cylinders. The holes cut into it are made with combinations of space and angle repetition. We needed to show some movement on the elevator, so we added the cuts into the elevator shaft to make the movement clearer. This required an additional primitive - the torus.
+
+We were very surprised and happy that the elevator worked without any special code. Just moving the geometry and the collision detection algorithm worked to move us up and down within the elevator.
 
 ### Submarine
 
