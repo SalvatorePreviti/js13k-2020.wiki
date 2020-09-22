@@ -42,9 +42,9 @@ We based the development on the script and the board. Naturally, we changed seve
 
 ## First Code [Salvatore]
 
-The first thing was to set up a comfortable development environment & build system for us.
+The first thing was to set up a comfortable development environment & build system for us. Developer experience is important!
 [vitejs](https://github.com/vitejs/vite) was used to have a very fast dev mode with hot reload.
-The dev mode showed FPS, time, rendering and other debug information while playing. On screen error details in case of error.
+With a bit of work, the dev mode showed FPS, time, rendering and other debug information while playing and on screen error details in case of error.
 With a little of custom code it was also possible to implement a fragment and texture hot reload, to keep the game state valid while reloading the shaders on file change.
 The initial code included also a math and vector library and rudimentary camera controls so that we could start to build geometry and move around it.
 
@@ -132,8 +132,45 @@ _By changing the terrain height dynamically is easy to see how coloring is perfo
 
 ## More geometry [Ben]
 
-Ben did most of the work on the geometry
-(write about the prison, oil rig, the monument, the guard tower, the antenna console, the submarine)
+### Prison
+
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/geometry-prison.png" width="500" alt="Prison">
+
+The prison is made of a cuboid that has been "onion-skinned". Onion skinning is a surprisingly simple operation: `abs(distance) - width`. This hollows out the geometry (`abs`, so the inside of the primitive is also a positive distance) and gives the original surface (where distance=0) some thickness.
+
+We then use a cylinder to cut out the windows. And another single cylinder for the bars on the windows. The window bars are duplicated by repeating the space in x axis, and mirroring the space on the z axis.
+
+### Monument
+
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/geometry-monument.png" width="500" alt="monument">
+
+We call this the "Monument". It is produced with a single cuboid. We use an operation that divides the space by angle so that any geometry gets repeated around the origin.
+
+### Antenna
+
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/geometry-antenna.png" width="500" alt="antenna">
+
+The original antenna was expanded with an onion-skinned cylinder to make a room that can be entered. Additional cylinders used to cut holes for the windows and door.
+
+### Oil Rig
+
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/geometry-oilrig.png" width="500" alt="oil rig">
+
+The oil rig is the most complex geometry in the game, but is again simply produced by combinations of cylinders and cuboids. We used a lot of world-mirroring functions in order to reduce the number of operations. But it is likely the heaviest part of the code and you can get noticeable frame-rate drops when nearby.
+
+### Guard Tower
+
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/geometry-guard-tower.png" width="500" alt="guard tower">
+
+The guard tower is made almost entirely of cylinders. The holes cut into it are made with combinations of space and angle repetition. We needed to show some movement on the elevator, so we added the cuts into the elevator shaft to make the movement clearer. This required an additional primitive - the torus.
+
+We were very surprised and happy that the elevator worked without any special code. Just moving the geometry and the collision detection algorithm worked to move us up and down within the elevator.
+
+### Submarine
+
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/geometry-submarine.png" width="500" alt="submarine">
+
+The submarine was a late addition as we needed to come up with an end-game and a way to escape the island. It uses a smooth-minimum operation to smoothly combine an elongated sphere(for the body), cuboids (for the tail) and an elongated-cylinder (for the protrusion at the top)
 
 ## Collision Detection [Ben and Salvatore]
 
@@ -161,8 +198,6 @@ Rendering is decoupled from the game logic and we pass the state of the various 
 Text on screen is a div with position absolute over the 3D canvas that gets updated in JavaScript depending on the player position or game state.
 This implementation makes extremely easy also to save and load the current game state by serializing and deserializing the state machines.
 
-(how the gameplay works, animations & game objects state machine details)
-
 ## the screens in the antenna room and the mini-game [Ben and Salvatore]
 
 The screens in the antenna room are simply made by rendering an invisible Canvas2D to a texture. With WebGL is quite a straightforward operation, and indeed this gives quite well the illusion of a working computer in the game.
@@ -170,11 +205,13 @@ The screens in the antenna room are simply made by rendering an invisible Canvas
 For the minigame we update the texture only when the user press a key so it has really a minimal overhead on the rendering performance.
 We decided to lock the player position in front of the computer during the minigame but we left the ability to look around with the mouse, to not break the illusion of being in a 3D world.
 
-(Ben to write more about the minigame)
+We wanted a simple minigame but had to be very aware of the size constraints. The sin-wave matching game ended up taking approximately 375 bytes.
 
 ## The music [Ben]
 
-(write about soundbox and composing it)
+The music was composed using [SoundBox](https://github.com/mbitsnbites/soundbox) and we incorporated the player library into the game. This initially added about 1.8kb after compression, but this was reduced later through some modifications. Neither of us are musicians but I (Ben) have played with trackers before this, so understanding the soundbox interface was easy. I wanted something quite chilled out but also a little bit creepy, to enhance the feeling of being alone on the island.
+
+[Play/modify the track](https://sb.bitsnbites.eu/?data=U0JveAwC7dw9SsRAFADgN5NgtVhrF9gjWGlrY6_CgoWNpaW9wcJttljszQU8kMfwBq75UQlpxEJkl-8bXubNZAhvBqbN62HEQVRlxCr62DRN02ZHOeWTt6gW6TmnsfZd9-jTpwAAAAAAAIAdclVHXNeziFmcDTN5E1GdFw9lN0g55aLsWy6_kvvJN5Zbtudp_fWW1r-cjFdbXn_tOgIAAAAAAP_l4jbF4i5SlHvzYSbvR1SjFWneGfrUZ1Pr72hby6kCAAAAAAD8zvqH4G-lqPuITXPTRBSnZSqO3y9fut8zjhalofv06NwAAAAAAADYIR8)
 
 ## Render Optimisations [Salvatore]
 
