@@ -198,8 +198,6 @@ Rendering is decoupled from the game logic and we pass the state of the various 
 Text on screen is a div with position absolute over the 3D canvas that gets updated in JavaScript depending on the player position or game state.
 This implementation makes extremely easy also to save and load the current game state by serializing and deserializing the state machines.
 
-(how the gameplay works, animations & game objects state machine details)
-
 ## the screens in the antenna room and the mini-game [Ben and Salvatore]
 
 The screens in the antenna room are simply made by rendering an invisible Canvas2D to a texture. With WebGL is quite a straightforward operation, and indeed this gives quite well the illusion of a working computer in the game.
