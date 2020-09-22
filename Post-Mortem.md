@@ -122,6 +122,10 @@ Other colours/materials are defined by a global variable that is updated based o
 
 [Code for the various geometry colours](https://github.com/SalvatorePreviti/js13k-2020/blob/release-v1.0.1/src/shaders/fragment.frag#L911-L921)
 
+<img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/videos/raising-terrain.gif" width="500" height="335" alt="Terrain coloring">
+
+_By changing the terrain height dynamically is easy to see how coloring is performed depending on height and normal_
+
 ## More geometry [Ben]
 
 Ben did most of the work on the geometry
