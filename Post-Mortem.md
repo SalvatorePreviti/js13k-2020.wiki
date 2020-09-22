@@ -36,6 +36,9 @@ Despite the fact that the theme 404 would connect very well also with a futurist
 Ben created a Trello board to keep track of tasks and Salvatore wrote a script collecting all the ideas, features and texts.
 We based the development on the script and the board. Naturally, we changed several requirements during the development taking into consideration performance, time and size constraints or simply better ideas that came with time.
 
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/island-as-distance.jpeg"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/island-as-distance.jpeg" alt="Distance from the camera in grayscale" width="500" /></a>
+_How the island appears rendering just the distance from the camera in grayscale (divided the maximum distance)_
+
 ## First Code [Salvatore]
 
 The first thing was to set up a comfortable development environment & build system for us.
