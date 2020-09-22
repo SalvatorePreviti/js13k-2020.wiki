@@ -312,7 +312,8 @@ It was needed to do several rounds of refactoring every few changes to reduce th
 - https://www.shadertoy.com/view/Xl2XRW - We got inspiration from here for the water Fractional Brownian motion.
 - http://prng.di.unimi.it/ - We used xoshiro pseudorandom number generator to feed randomness to our virtual island.
 - https://developer.mozilla.org/ - for documentation
-- https://twitter.com/kostik13337 for helping us in testing and fixing the font for Linux
+- https://www.gamasutra.com/view/feature/131326/designing_and_integrating_puzzles_.php?print=1 - Designing and Integrating Puzzles in Action-Adventure Games by Pascal Luban
+- https://twitter.com/kostik13337 - for helping us in testing and fixing the font for Linux
 
 # Packages and tools:
 
