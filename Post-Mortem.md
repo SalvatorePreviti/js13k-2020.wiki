@@ -25,6 +25,10 @@ However, with what we had learned, Salvatore suggested we should use the techniq
 There are not many games around based on raymarching, so we were not sure we could make this work especially in the limited amount of time we had.
 As always, we deeply enjoyed working together and we are really happy of what we could achieve.
 
+<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/island-as-distance.png"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/island-as-distance.png" alt="Distance from the camera in grayscale" width="500" /></a>
+
+_How the game would appears rendering just the distance from the camera in grayscale (divided the maximum distance)_
+
 ## Ideas [Ben and Salvatore]
 
 We met up on day 1 after work and after the theme (404) was announced and began deciding what we should build.
@@ -35,9 +39,6 @@ Despite the fact that the theme 404 would connect very well also with a futurist
 
 Ben created a Trello board to keep track of tasks and Salvatore wrote a script collecting all the ideas, features and texts.
 We based the development on the script and the board. Naturally, we changed several requirements during the development taking into consideration performance, time and size constraints or simply better ideas that came with time.
-
-<a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/island-as-distance.png"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/island-as-distance.png" alt="Distance from the camera in grayscale" width="500" /></a>
-_How the island appears rendering just the distance from the camera in grayscale (divided the maximum distance)_
 
 ## First Code [Salvatore]
 
