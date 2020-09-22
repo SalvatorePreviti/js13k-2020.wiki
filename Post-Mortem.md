@@ -37,6 +37,7 @@ Ben created a Trello board to keep track of tasks and Salvatore wrote a script c
 We based the development on the script and the board. Naturally, we changed several requirements during the development taking into consideration performance, time and size constraints or simply better ideas that came with time.
 
 <a href="https://raw.githubusercontent.com/SalvatorePreviti/js13k-2020/screenshots/screenshots/island-as-distance.png"><img src="https://github.com/SalvatorePreviti/js13k-2020/blob/screenshots/screenshots/island-as-distance.png" alt="Distance from the camera in grayscale" width="500" /></a>
+
 _How the island appears rendering just the distance from the camera in grayscale (divided the maximum distance)_
 
 ## First Code [Salvatore]
@@ -210,7 +211,7 @@ We wanted a simple minigame but had to be very aware of the size constraints. Th
 
 ## The music [Ben]
 
-The music was composed using [SoundBox](https://github.com/mbitsnbites/soundbox) and we incorporated the player library into the game. This initially added about 1.8kb after compression, but this was reduced later through some modifications. Neither of us are musicians but I (Ben) have played with trackers often, so understanding the soundbox interface was easy. I wanted something quite chilled out but also a little bit creepy, to enhance the feeling of being alone on the island.
+The music was composed using [SoundBox](https://github.com/mbitsnbites/soundbox) and we incorporated the player library into the game. This initially added about 1.8kb after compression, but this was reduced later through some modifications. Neither of us are musicians but I (Ben) have played with trackers before this, so understanding the soundbox interface was easy. I wanted something quite chilled out but also a little bit creepy, to enhance the feeling of being alone on the island.
 
 [Play/modify the track](https://sb.bitsnbites.eu/?data=U0JveAwC7dw9SsRAFADgN5NgtVhrF9gjWGlrY6_CgoWNpaW9wcJttljszQU8kMfwBq75UQlpxEJkl-8bXubNZAhvBqbN62HEQVRlxCr62DRN02ZHOeWTt6gW6TmnsfZd9-jTpwAAAAAAAIAdclVHXNeziFmcDTN5E1GdFw9lN0g55aLsWy6_kvvJN5Zbtudp_fWW1r-cjFdbXn_tOgIAAAAAAP_l4jbF4i5SlHvzYSbvR1SjFWneGfrUZ1Pr72hby6kCAAAAAAD8zvqH4G-lqPuITXPTRBSnZSqO3y9fut8zjhalofv06NwAAAAAAADYIR8)
 
