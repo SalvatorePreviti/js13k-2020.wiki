@@ -2,7 +2,7 @@
 
 Island Not Found is a game by Ben Clark and Salvatore Previti for https://2020.js13kgames.com/
 
-PLAY IT HERE https://2020.js13kgames.com/entries/island-not-found
+PLAY IT HERE https://js13kgames.com/entries/island-not-found
 
 MIT License, Ben Clark, Salvatore Previti, 2020
 
